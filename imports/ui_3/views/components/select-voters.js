@@ -14,7 +14,9 @@ import './select-voters.html';
 Template.Select_voters.onCreated(function selectVotersOnCreated() {
   this.autorun(() => {
     const communityId = ModalStack.getVar('communityId');
+    this.subscribe('contracts.inCommunity', { communityId, relation: 'member' });
     this.subscribe('parcels.inCommunity', { communityId });
+    this.subscribe('memberships.inCommunity', { communityId });
   });
 });
 
